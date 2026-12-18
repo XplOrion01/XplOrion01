@@ -1,0 +1,68 @@
+import glob, os
+from PIL import Image, ImageOps
+
+# Config: 52x14 grid matches GitHub's contribution graph proportions
+COLS, ROWS = 52, 14
+CELL, GAP, RADIUS = 12, 3, 2.5
+SECONDS_PER_SLIDE = 4.0
+INPUT_DIR = "slides"
+OUTPUT_SVG = "assets/pixel_slideshow.svg"
+
+files = sorted(
+    [f for f in glob.glob(f"{INPUT_DIR}/*") if f.lower().endswith((".png", ".jpg", ".jpeg", ".webp"))]
+)
+assert files, f"No images found in ./{INPUT_DIR}/"
+
+n = len(files)
+total_dur = n * SECONDS_PER_SLIDE
+slot_pct = 100.0 / n
+fade_in = slot_pct * 0.15
+hold_end = slot_pct * 0.85
+
+width = COLS * (CELL + GAP) + GAP
+height = ROWS * (CELL + GAP) + GAP
+
+os.makedirs(os.path.dirname(OUTPUT_SVG), exist_ok=True)
+
+svg = [
+    f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="100%">',
+    f'  <rect width="{width}" height="{height}" rx="10" fill="#0d1117"/>',
+    "  <style>",
+    f"    .frame {{ opacity: 0; animation: slideFade {total_dur:.2f}s infinite; }}",
+    "    @keyframes slideFade {",
+    "      0% { opacity: 0; }",
+    f"      {fade_in:.2f}% {{ opacity: 1; }}",
+    f"      {hold_end:.2f}% {{ opacity: 1; }}",
+    f"      {slot_pct:.2f}% {{ opacity: 0; }}",
+    "      100% { opacity: 0; }",
+    "    }",
+    "  </style>",
+]
+
+for idx, path in enumerate(files):
+    img = Image.open(path).convert("RGBA")
+    # Composite transparency onto GitHub dark background
+    bg = Image.new("RGBA", img.size, (13, 17, 23, 255))
+    img = Image.alpha_composite(bg, img).convert("RGB")
+    # Center-crop & downsample to grid
+    img = ImageOps.fit(img, (COLS, ROWS), method=Image.Resampling.LANCZOS)
+    pixels = img.load()
+
+    delay = (idx * SECONDS_PER_SLIDE) - (SECONDS_PER_SLIDE * 0.15)
+    svg.append(f'  <g class="frame" style="animation-delay: {delay:.2f}s">')
+    for y in range(ROWS):
+        for x in range(COLS):
+            r, g, b = pixels[x, y]
+            px = GAP + x * (CELL + GAP)
+            py = GAP + y * (CELL + GAP)
+            svg.append(
+                f'    <rect x="{px}" y="{py}" width="{CELL}" height="{CELL}" rx="{RADIUS}" fill="#{r:02x}{g:02x}{b:02x}"/>'
+            )
+    svg.append("  </g>")
+
+svg.append("</svg>")
+
+with open(OUTPUT_SVG, "w", encoding="utf-8") as f:
+    f.write("\n".join(svg))
+
+print(f"Generated {OUTPUT_SVG} with {n} slides ({os.path.getsize(OUTPUT_SVG)//1024} KB).")
