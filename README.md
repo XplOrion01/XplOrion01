@@ -1,62 +1,52 @@
-<!-- Animated Wave Header -->
+<!-- Custom Animated Robotics HUD -->
 <div align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0d1117,50:1f6feb,100:58a6ff&height=200&section=header&text=Mohammed%20Abdullah&fontSize=42&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=Robotics%20%7C%20Embedded%20Systems%20%7C%20Autonomous%20Vehicles&descAlignY=58&descSize=18" width="100%"/>
+  <img src="./assets/hero.svg" width="100%" alt="Mohammed Abdullah Robotics HUD" />
 </div>
 
-<!-- Animated Typing SVG -->
-<p align="center">
-  <a href="https://xplorion01.github.io/">
-    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&pause=1000&color=58A6FF&center=true&vCenter=true&width=650&lines=B.E.+ECE+%40+UCE%2C+Osmania+University;Research+Fellow+%40+RRC%2C+IIIT+Hyderabad;Building+UAVs%2C+BCIs+%26+Closed-Loop+Robotics;Acoustic+Localization+%26+Swarm+Systems" alt="Typing SVG" />
-  </a>
-</p>
+<br/>
 
-<!-- Social & Contact Badges -->
+<!-- Quick Action Bar -->
 <p align="center">
   <a href="https://xplorion01.github.io/">
-    <img src="https://img.shields.io/badge/Portfolio-xplorion01.github.io-1f6feb?style=for-the-badge&logo=google-chrome&logoColor=white" />
+    <img src="https://img.shields.io/badge/PORTFOLIO-xplorion01.github.io-00f0ff?style=for-the-badge&logo=google-chrome&logoColor=050811" />
   </a>
   <a href="mailto:xplorion01@gmail.com">
-    <img src="https://img.shields.io/badge/Email-xplorion01%40gmail.com-D14836?style=for-the-badge&logo=gmail&logoColor=white" />
+    <img src="https://img.shields.io/badge/EMAIL-xplorion01%40gmail.com-1f6feb?style=for-the-badge&logo=gmail&logoColor=white" />
   </a>
-  <img src="https://komarev.com/ghpvc/?username=XplOrion01&style=for-the-badge&color=0e75b6" alt="Profile Views" />
+  <img src="https://komarev.com/ghpvc/?username=XplOrion01&label=PROFILE%20VIEWS&color=00ff9d&style=for-the-badge" />
 </p>
 
----
+<!-- Bento Grid: Mission & Active Research -->
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>🤖 Active Research & Builds</h3>
+      <ul>
+        <li><b>neuro_gaze_robot</b> — Closed-loop assistive robotics in PyBullet fusing EEGNet ErrP classification with MediaPipe eye-gaze tracking</li>
+        <li><b>ACOUSTIC-RRC</b> — TDOA sound localization, GCC audio processing & swarm systems @ IIIT Hyderabad</li>
+        <li><b>Aerial Robotics</b> — Custom physical flight controller with IMU pre-filtering & VisDrone RTUAV-YOLO perception</li>
+        <li><b>AL-FALAH NEXUS</b> — ESP32 + MQTT smart touch home automation prototype</li>
+      </ul>
+    </td>
+    <td width="50%" valign="top">
+      <h3>⚙️ Core Stack</h3>
+      <p align="center">
+        <img src="https://skillicons.dev/icons?i=python,cpp,c,pytorch,opencv,ros,linux,git,github,vscode&perline=5&theme=dark" />
+      </p>
+      <p align="center">
+        <code>PyBullet</code> • <code>CUDA</code> • <code>ESP32</code> • <code>MQTT</code> • <code>EEGNet</code> • <code>MediaPipe</code>
+      </p>
+    </td>
+  </tr>
+</table>
 
-### About Me
-- 🎓 **Education:** B.E. in Electronics & Communication Engineering at **University College of Engineering, Osmania University**
-- 🔬 **Research:** Undergraduate Researcher at the **Robotics Research Center (RRC), IIIT Hyderabad**
-- 🔭 **Current Focus:** Closed-loop assistive robotics (EEG ErrP + eye-gaze tracking), acoustic localization (TDOA/GCC), and aerial robotics
-- 📍 **Location:** Hyderabad, Telangana, India
-
----
-
-### Tech Stack & Tools
-<p align="center">
-  <img src="https://skillicons.dev/icons?i=python,cpp,c,pytorch,opencv,ros,linux,git,github,vscode&theme=dark" />
-</p>
-
----
-
-### Featured Projects
-- **[UPF_Relative_Positioning](https://github.com/XplOrion01/UPF_Relative_Positioning)** — Relative positioning implementation in Python
-- **neuro_gaze_robot** — Closed-loop assistive robotics simulation in PyBullet combining EEGNet Error-Related Potentials (ErrP) with webcam eye-gaze tracking (OpenCV & MediaPipe)
-- **ACOUSTIC-RRC** — Acoustic navigation, TDOA sound localization, and GCC audio processing for swarm systems
-- **AL-FALAH NEXUS** — IoT smart touch-based home automation prototype using ESP32 & MQTT
-
----
-
-### GitHub Analytics
+<!-- Live Contribution Snake (Powered by GitHub Actions) -->
 <div align="center">
-  <img height="165em" src="https://github-readme-stats.vercel.app/api?username=XplOrion01&show_icons=true&theme=tokyonight&hide_border=true&include_all_commits=true&count_private=true"/>
-  <img height="165em" src="https://github-readme-stats.vercel.app/api/top-langs/?username=XplOrion01&layout=compact&theme=tokyonight&hide_border=true"/>
+  <img src="https://raw.githubusercontent.com/XplOrion01/XplOrion01/output/github-contribution-grid-snake-dark.svg" width="100%" alt="Contribution Snake" />
 </div>
 
+<!-- Telemetry Analytics -->
 <div align="center">
-  <img src="https://github-readme-streak-stats.herokuapp.com/?user=XplOrion01&theme=tokyonight&hide_border=true" />
-</div>
-
-<!-- Animated Footer Wave -->
-<div align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:58a6ff,50:1f6feb,100:0d1117&height=100&section=footer" width="100%"/>
+  <img height="165em" src="https://github-readme-stats.vercel.app/api?username=XplOrion01&show_icons=true&theme=tokyonight&hide_border=true&bg_color=050811&title_color=00f0ff&icon_color=00ff9d&include_all_commits=true&count_private=true"/>
+  <img height="165em" src="https://github-readme-stats.vercel.app/api/top-langs/?username=XplOrion01&layout=compact&theme=tokyonight&hide_border=true&bg_color=050811&title_color=00f0ff"/>
 </div>
